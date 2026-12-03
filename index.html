@@ -25,7 +25,7 @@
     <!-- FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Custom Style -->
-    <link rel="stylesheet" href="styles_v2.css?v=1.6">
+    <link rel="stylesheet" href="styles_v2.css?v=1.7">
 </head>
 
 <body>
@@ -56,7 +56,7 @@
         <div class="hero-content reveal">
             <span class="hero-tagline">Tradition & Transmission</span>
             <h1 class="hero-title font-japanese">Niji<br>Kendoka</h1>
-            <a href="#about" class="btn-premium">Rejoindre le Dojo</a>
+            <button type="button" class="btn-premium" id="open-trial" aria-haspopup="dialog">Rejoindre le Dojo</button>
         </div>
     </section>
 
@@ -446,8 +446,60 @@
     </footer>
 
 
+    <!-- Formulaire cours d'essai (modale) -->
+    <dialog id="trial-dialog" class="trial-dialog" aria-labelledby="trial-title">
+        <button type="button" class="trial-close" id="trial-close" aria-label="Fermer le formulaire">&times;</button>
+
+        <div id="trial-form-view">
+            <h2 id="trial-title" class="trial-title">Rejoindre le Dojo</h2>
+            <p class="trial-intro">Laissez-nous vos coordonnées : un membre du club vous rappelle pour organiser votre cours d'essai.</p>
+
+            <form id="trial-form" novalidate>
+                <!-- Clé publique Web3Forms (adresse nijikendoka@outlook.fr) -->
+                <input type="hidden" name="access_key" value="d04f5357-e3e5-4c8f-aed2-5330c2421fcb">
+                <input type="hidden" name="subject" value="Demande de cours d'essai">
+                <input type="hidden" name="from_name" value="Formulaire du site">
+                <input type="checkbox" name="botcheck" class="trial-botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+                <div class="trial-field">
+                    <label for="trial-name">Prénom et nom</label>
+                    <input type="text" id="trial-name" name="Nom" autocomplete="name" required>
+                </div>
+                <div class="trial-field">
+                    <label for="trial-phone">Téléphone</label>
+                    <input type="tel" id="trial-phone" name="Téléphone" autocomplete="tel" inputmode="tel"
+                        placeholder="06 12 34 56 78" required>
+                </div>
+                <div class="trial-field">
+                    <label for="trial-slot">Créneau souhaité</label>
+                    <select id="trial-slot" name="Créneau souhaité" required>
+                        <option value="" selected disabled>Choisir un créneau</option>
+                        <!-- À tenir à jour avec la section « Horaires & Lieu » -->
+                        <option>Jeunes - mercredi 18:00 - 19:30</option>
+                        <option>Jeunes - vendredi 19:00 - 20:30</option>
+                        <option>Adultes - lundi 20:30 - 22:00</option>
+                        <option>Adultes - mercredi 20:30 - 22:00</option>
+                        <option>Adultes - vendredi 20:30 - 22:00</option>
+                        <option>Je ne sais pas encore</option>
+                    </select>
+                </div>
+
+                <p class="trial-error" id="trial-error" role="alert" hidden></p>
+
+                <button type="submit" class="btn-premium trial-submit" id="trial-submit">J'envoie ma demande</button>
+                <p class="trial-rgpd">Ces informations servent uniquement à vous recontacter pour votre cours d'essai.</p>
+            </form>
+        </div>
+
+        <div id="trial-success-view" class="trial-success" hidden>
+            <h2 class="trial-title">Demande envoyée</h2>
+            <p id="trial-success-msg" role="status" tabindex="-1"></p>
+            <button type="button" class="btn-premium trial-submit" data-trial-close>Fermer</button>
+        </div>
+    </dialog>
+
     <!-- Scripts -->
-    <script src="script_v2.js"></script>
+    <script src="script_v2.js?v=1.1"></script>
 </body>
 
 </html>
