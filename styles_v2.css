@@ -818,3 +818,98 @@ button.btn-premium {
         padding: 1rem;
     }
 }
+
+/* Écrans d'ordinateur peu hauts : tout le hero doit tenir sans défilement */
+@media (min-width: 769px) {
+    .hero {
+        padding-top: 5.5rem;
+        padding-bottom: 1rem;
+    }
+
+    .hero-tagline {
+        margin-bottom: 0.75rem;
+    }
+
+    .hero-title {
+        font-size: clamp(3rem, 11vh, 6rem);
+        margin-bottom: 1.25rem;
+    }
+
+    .hero-freins {
+        margin-top: 1.25rem;
+        gap: 1rem;
+    }
+
+    .frein-card {
+        padding: 0.9rem 1rem;
+    }
+
+    .frein-icon {
+        font-size: 1.3rem;
+        margin-bottom: 0.35rem;
+    }
+
+    .frein-title {
+        font-size: 1rem;
+        margin-bottom: 0.3rem;
+    }
+
+    .frein-card p {
+        font-size: 0.85rem;
+        line-height: 1.4;
+    }
+}
+
+/* Téléphone : cartes compactes pour que le bloc tienne sur le premier écran */
+@media (max-width: 768px) {
+    .hero {
+        padding: 6.8rem 1rem 0.5rem;
+    }
+
+    .hero-tagline {
+        margin-bottom: 0.6rem;
+    }
+
+    .hero-title {
+        font-size: 2.6rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .hero-freins {
+        margin-top: 0.75rem;
+        gap: 0.5rem;
+    }
+
+    .frein-card {
+        display: grid;
+        grid-template-columns: 2rem 1fr;
+        column-gap: 0.75rem;
+        align-items: start;
+        text-align: left;
+        padding: 0.5rem 0.75rem;
+    }
+
+    .frein-icon {
+        grid-row: 1 / span 2;
+        font-size: 1.3rem;
+        margin: 0.15rem 0 0;
+        text-align: center;
+    }
+
+    .frein-title {
+        font-size: 0.95rem;
+        margin-bottom: 0.15rem;
+    }
+
+    .frein-card p {
+        font-size: 0.78rem;
+        line-height: 1.3;
+    }
+}
+
+/* Très petits écrans : le menu passe sur trois lignes */
+@media (max-width: 360px) {
+    .hero {
+        padding-top: 9rem;
+    }
+}
