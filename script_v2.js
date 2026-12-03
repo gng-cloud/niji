@@ -48,8 +48,9 @@ document.addEventListener('DOMContentLoaded', () => {
 // 4. Formulaire « Rejoindre le Dojo » (envoi via Web3Forms)
 document.addEventListener('DOMContentLoaded', () => {
     const dialog = document.getElementById('trial-dialog');
-    const openBtn = document.getElementById('open-trial');
-    if (!dialog || !openBtn) return;
+    const openBtns = document.querySelectorAll('[data-open-trial]');
+    if (!dialog || !openBtns.length) return;
+    let lastOpener = openBtns[0];
 
     const form = document.getElementById('trial-form');
     const formView = document.getElementById('trial-form-view');
@@ -66,21 +67,22 @@ document.addEventListener('DOMContentLoaded', () => {
     const showError = (html) => { errorBox.innerHTML = html; errorBox.hidden = false; };
     const clearError = () => { errorBox.hidden = true; errorBox.textContent = ''; };
 
-    openBtn.addEventListener('click', () => {
+    openBtns.forEach(btn => btn.addEventListener('click', () => {
+        lastOpener = btn;
         formView.hidden = false;
         successView.hidden = true;
         clearError();
         dialog.showModal();
         nameInput.focus();
-    });
+    }));
 
     const closeDialog = () => dialog.close();
     document.getElementById('trial-close').addEventListener('click', closeDialog);
     dialog.querySelectorAll('[data-trial-close]').forEach(b => b.addEventListener('click', closeDialog));
     // Clic sur le fond : fermeture
     dialog.addEventListener('click', (e) => { if (e.target === dialog) closeDialog(); });
-    // Le focus revient sur le bouton d'ouverture
-    dialog.addEventListener('close', () => openBtn.focus());
+    // Le focus revient sur le bouton qui a ouvert la modale
+    dialog.addEventListener('close', () => lastOpener.focus());
 
     form.addEventListener('submit', async (e) => {
         e.preventDefault();
