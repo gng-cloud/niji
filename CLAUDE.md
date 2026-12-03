@@ -25,6 +25,18 @@ Site statique, sans build ni framework.
 - **Pas de fichiers de test** ni de `.DS_Store` dans le dépôt.
 - Le style est en partie écrit en ligne dans le HTML ; ne pas tout réorganiser sans demande.
 
+## Vérification après chaque modification
+
+Après toute modification de `index.html`, `script_v2.js` ou `styles_v2.css`, vérifier avant de conclure :
+
+1. Servir le site en local (`python3 -m http.server 8765` dans le dossier, à arrêter ensuite) et l'ouvrir dans le navigateur intégré. L'aperçu `file://` ne charge pas les images : ne pas l'utiliser pour tester.
+2. Console : aucune erreur JavaScript, aucune ressource en 404.
+3. Images : aucune image cassée (parcourir la page, beaucoup sont en `loading="lazy"`).
+4. Affichage par captures sur chaque section, en ordinateur (1280 px), tablette (768 px) et mobile (375 px, et 320 px pour les tableaux) : pas de débordement horizontal, de texte coupé ni d'éléments qui se chevauchent.
+5. Remettre le navigateur en vue ordinateur à la fin et annoncer ce qui a été vérifié et les problèmes trouvés.
+
+Le navigateur intégré est basé sur Chromium ; Safari (WebKit) peut différer légèrement (CSS, polices).
+
 ## Mises à jour courantes
 
 - **Chaque saison** : changer le libellé « Saison XXXX/XXXX » dans la section Tarifs (`#pricing`) et vérifier les prix avec l'association. Ne pas inventer de prix.
