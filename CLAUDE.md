@@ -37,15 +37,55 @@ Après toute modification de `index.html`, `script_v2.js` ou `styles_v2.css`, v�
 
 Le navigateur intégré est basé sur Chromium ; Safari (WebKit) peut différer légèrement (CSS, polices).
 
-## Recette avant chaque demande de commit
+## Recette globale (obligatoire avant tout commit ou push)
 
-Avant de proposer ou de demander un commit, faire une recette et en présenter le résultat à l'utilisateur :
+Quand l'utilisateur demande une « recette globale », et **systématiquement avant de proposer ou demander un commit ou un push**, faire la recette complète ci-dessous, sans en sauter un volet, puis produire un rapport et une synthèse. Ne jamais demander le commit tant que la synthèse n'a pas été présentée.
 
-1. Reprendre un à un les critères d'acceptation de la user story concernée (fichier `USER_STORY_*.md` ou `user-story-*.md`) et dire pour chacun : OK, KO ou non vérifié.
-2. Tester le parcours réel dans le navigateur intégré (serveur local), pas seulement relire le code. Pour les éléments existants qui ne devaient pas changer (bouton, formulaire, autres sections), vérifier qu'ils fonctionnent toujours.
-3. Refaire la vérification ci-dessus (console, images, 1280 / 768 / 375 / 320 px, pas de débordement).
-4. Contrôler `git status` et `git diff --stat` : seuls les fichiers attendus sont modifiés, sans fichier de test ni `.DS_Store`.
-5. Annoncer clairement ce qui n'a pas pu être vérifié. Ne demander le commit qu'une fois la recette passée, ou en disant quels points restent KO.
+### Outils
+
+- Skill `webapp-testing` (`.claude/skills/webapp-testing`) et scripts Playwright dans `recettes/scripts/` (dossier **ignoré par git** : le déploiement publie tout le dépôt, rien de la recette ne doit être committé ni mis en ligne).
+- Lancer tout d'un coup : `recettes/scripts/lancer.sh` (serveur local sur le port 8765 démarré et arrêté automatiquement ; captures dans `recettes/captures/`). Prérequis une seule fois : `python3 -m venv recettes/.venv && recettes/.venv/bin/pip install playwright pillow && recettes/.venv/bin/playwright install chromium webkit` (télécharger demande l'accord de l'utilisateur).
+- Si un contrôle nouveau est nécessaire (nouvelle fonctionnalité, nouvelle user story), l'ajouter aux scripts de `recettes/scripts/` pour qu'il serve aux recettes suivantes.
+- Moteurs : Chromium **et** WebKit (proche de Safari, mais ce n'est pas Safari). Le simulateur iOS demande Xcode complet (non installé) ; Magic OS n'est pas testable : toujours le lister en « non vérifié ».
+
+### Volets à exécuter
+
+1. **User story** : reprendre un à un les critères d'acceptation (`USER_STORY_*.md` ou `user-story-*.md`) : OK, KO ou non vérifié, avec la preuve.
+2. **Contrôles généraux** (`site.py`), à 1280, 768, 375 et 320 px, dans les deux moteurs : aucune erreur console, aucune ressource en erreur HTTP, aucune image cassée, pas de débordement horizontal, toutes les sections révélées, bouton du hero en `inline-block`.
+   - Piège : les sections `.reveal` et les images `lazy` ne se chargent que si le défilement est **lent** (environ 200 px toutes les 200 ms). Un défilement rapide donne de faux « sections vides » ou « images cassées ».
+3. **Contrôle visuel** : ouvrir les captures (tranches de la page) sur toutes les sections et toutes les largeurs : texte coupé, chevauchements, contrastes (texte sombre sur l'or). Une capture non regardée est « non vérifiée ». La barre de navigation `fixed` n'apparaît pas à sa vraie place sur une capture pleine page : la contrôler sur une capture de l'écran visible (`*_haut.png`).
+4. **Iframes** (`iframes.py`) : la vidéo Facebook et la carte Google se chargent (réponse 200, contenu présent, capture). Regarder aussi si la carte montre bien le repère du gymnase.
+5. **Formulaire « Rejoindre le Dojo »** (`formulaire.py`), requêtes Web3Forms **interceptées : ne jamais envoyer de vraie demande** (données de test fictives uniquement) :
+   - ouverture depuis les deux boutons, focus sur le premier champ ;
+   - envoi vide, 3 champs invalides, aucune requête ;
+   - téléphones refusés et acceptés (formats 06 / +33 / 0033, séparateurs espace point tiret) ; nom d'espaces refusé ;
+   - erreur serveur (500) et coupure réseau : message de repli avec liens `tel:` et `mailto:`, bouton réactivé, données conservées ;
+   - double envoi (Entrée deux fois) : une seule requête ;
+   - succès : message avec le prénom, formulaire vidé, charge utile complète, case anti-spam non cochée ;
+   - fermeture (Fermer, ×, Échap, clic sur le fond), retour du focus, réouverture à vide ;
+   - modale dans l'écran et sans débordement à 1280, 768, 375 et 320 px.
+6. **Non-régression** : tout élément existant que le changement ne devait pas toucher (autres sections, boutons, liens) est revérifié et listé.
+7. **Dépôt** : `git status` et `git diff --stat` : seuls les fichiers attendus sont modifiés, aucun fichier de test, aucun `.DS_Store`, rien de `recettes/`.
+8. Remettre le navigateur intégré en vue ordinateur et arrêter tout serveur local.
+
+Un contrôle qui échoue est d'abord vérifié : faux KO du script (ex. texte en majuscules via CSS, 500 simulé qui apparaît en console) ou vrai défaut ? Corriger le script dans le premier cas, le signaler dans la synthèse dans le second.
+
+### Rapport et synthèse
+
+Écrire le rapport dans `recettes/RECETTE_AAAA-MM-JJ_<sujet>.md` (ignoré par git), en français, avec :
+
+1. **Synthèse en tête** (c'est ce que l'utilisateur lit en premier), explicite :
+   - le verdict en une phrase : **PRÊT À COMMITER**, **PRÊT SOUS RÉSERVE** (points listés) ou **NON PRÊT** ;
+   - **Régressions : oui / non**, avec la liste précise si oui (quoi, où, depuis quelle modification) ;
+   - **Problèmes trouvés** (bloquants / non bloquants) ;
+   - **Non vérifié** (ce qui exige un appareil, un compte ou un envoi réel) ;
+   - ce que l'utilisateur doit contrôler lui-même avant le push.
+2. **Périmètre** : ce qui a changé (fichiers, fonctionnalité), moteurs et largeurs testés.
+3. **Tableau des résultats** par volet : contrôle, résultat (OK / KO / non vérifié), preuve ou valeur mesurée.
+4. **Détail des KO et des faux KO** et ce qui a été fait.
+5. **Fichiers touchés** (`git status`) et chemin des captures.
+
+Présenter ensuite la synthèse dans la conversation (sans recopier tout le rapport) avec le lien vers le fichier, puis seulement demander le commit. Ne pousser que si l'utilisateur le demande.
 
 ## Mises à jour courantes
 
