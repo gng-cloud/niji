@@ -141,12 +141,13 @@ nav.scrolled {
 
 /* Hero Section */
 .hero {
-    height: 100vh;
+    min-height: 100vh;
+    padding: 6.5rem 1.5rem 2rem;
+    box-sizing: border-box;
     position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
-    overflow: hidden;
     background-color: #000;
     /* Backdrop for image */
 }
@@ -160,6 +161,10 @@ nav.scrolled {
     object-fit: cover;
     opacity: 0.6;
     transition: transform 10s ease-out;
+}
+
+.hero {
+    overflow: clip;
 }
 
 .hero:hover .hero-bg {
@@ -758,4 +763,58 @@ button.btn-premium {
 
 .trial-success p {
     margin-bottom: 1.5rem;
+}
+
+/* Bloc "3 freins levés" dans le hero */
+.hero-freins {
+    list-style: none;
+    margin: 2rem auto 0;
+    padding: 0;
+    max-width: 1000px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+}
+
+.frein-card {
+    background: rgba(10, 10, 12, 0.65);
+    border: 1px solid rgba(255, 215, 0, 0.35);
+    border-radius: 12px;
+    padding: 1.25rem 1.1rem;
+    color: #fff;
+    text-align: center;
+}
+
+.frein-icon {
+    color: var(--color-primary);
+    font-size: 1.6rem;
+    margin-bottom: 0.6rem;
+}
+
+.frein-title {
+    font-size: 1.05rem;
+    margin: 0 0 0.5rem;
+    color: var(--color-primary);
+}
+
+.frein-card p {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.45;
+}
+
+@media (max-width: 768px) {
+    .hero {
+        padding-top: 11rem;
+    }
+
+    .hero-freins {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+        margin-top: 2rem;
+    }
+
+    .frein-card {
+        padding: 1rem;
+    }
 }

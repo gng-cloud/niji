@@ -37,6 +37,16 @@ Après toute modification de `index.html`, `script_v2.js` ou `styles_v2.css`, v�
 
 Le navigateur intégré est basé sur Chromium ; Safari (WebKit) peut différer légèrement (CSS, polices).
 
+## Recette avant chaque demande de commit
+
+Avant de proposer ou de demander un commit, faire une recette et en présenter le résultat à l'utilisateur :
+
+1. Reprendre un à un les critères d'acceptation de la user story concernée (fichier `USER_STORY_*.md` ou `user-story-*.md`) et dire pour chacun : OK, KO ou non vérifié.
+2. Tester le parcours réel dans le navigateur intégré (serveur local), pas seulement relire le code. Pour les éléments existants qui ne devaient pas changer (bouton, formulaire, autres sections), vérifier qu'ils fonctionnent toujours.
+3. Refaire la vérification ci-dessus (console, images, 1280 / 768 / 375 / 320 px, pas de débordement).
+4. Contrôler `git status` et `git diff --stat` : seuls les fichiers attendus sont modifiés, sans fichier de test ni `.DS_Store`.
+5. Annoncer clairement ce qui n'a pas pu être vérifié. Ne demander le commit qu'une fois la recette passée, ou en disant quels points restent KO.
+
 ## Mises à jour courantes
 
 - **Chaque saison** : changer le libellé « Saison XXXX/XXXX » dans la section Tarifs (`#pricing`) et vérifier les prix avec l'association. Ne pas inventer de prix.
